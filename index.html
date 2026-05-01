@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scribble Boob • $SCRIBOOB Meme Token</title>
+    <link rel="icon" type="image/png" href="/logo.png" />
+    <style>
+      @import url("https://fonts.googleapis.com/css2?family=Comic+Sans+MS&display=swap");
+
+      :root {
+        --crayon-blue: #00f;
+        --crayon-yellow: #fff;
+        --crayon-red: #f0f;
+        --crayon-green: #0f0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Comic Sans MS", cursive, sans-serif;
+        background: linear-gradient(#f0f0f0 0%, #e0e0e0 100%);
+        margin: 0;
+        padding: 0;
+        color: #000;
+        line-height: 1.4;
+        overflow-x: hidden;
+      }
+
+      /* MS Paint canvas feel */
+      .canvas {
+        border: 12px solid #000;
+        box-shadow: 15px 15px 0 #000, 8px 8px 0 #fff, -8px -8px 0 #f0f;
+        background: #fff;
+        margin: 20px auto;
+        max-width: 1200px;
+        position: relative;
+      }
+
+      /* Wobbly crayon header */
+      header {
+        background: #fff;
+        border-bottom: 15px solid #00f;
+        padding: 15px 30px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        box-shadow: 0 10px 0 #000;
+        position: sticky;
+        top: 0;
+        z-index: 100;
+      }
+
+      .logo {
+        font-size: 42px;
+        font-weight: bold;
+        color: #f0f;
+        text-shadow: -6px -6px 0 #00f, 6px -6px 0 #00f, -6px 6px 0 #00f,
+          6px 6px 0 #00f;
+        transform: rotate(-3deg);
+        letter-spacing: -4px;
+      }
+
+      nav a {
+        font-size: 28px;
+        margin: 0 20px;
+        color: #000;
+        text-decoration: none;
+        padding: 8px 25px;
+        border: 8px solid #000;
+        background: #fff;
+        display: inline-block;
+        transform: rotate(2deg);
+        box-shadow: 6px 6px 0 #f0f;
+        transition: all 0.2s;
+      }
+
+      nav a:hover {
+        transform: rotate(-4deg) scale(1.1);
+        background: #0f0;
+      }
+
+      /* Hero - shows your exact MS Paint image */
+      .hero {
+        text-align: center;
+        padding: 40px 20px 20px;
+        background: #fff;
+        border: 12px solid #000;
+        margin: 30px auto;
+        max-width: 1300px;
+        box-shadow: 20px 20px 0 #000;
+      }
+
+      .hero img {
+        max-width: 100%;
+        height: auto;
+        border: 15px solid #00f;
+        box-shadow: 12px 12px 0 #f0f, -12px -12px 0 #fff;
+        display: block;
+        margin: 0 auto;
+      }
+
+      .hero h1 {
+        font-size: 68px;
+        color: #fff;
+        text-shadow: -8px -8px 0 #00f, 8px -8px 0 #00f, -8px 8px 0 #00f,
+          8px 8px 0 #00f;
+        margin: 30px 0 10px;
+        transform: rotate(-2deg);
+      }
+
+      .hero p {
+        font-size: 32px;
+        color: #f0f;
+        text-shadow: 4px 4px 0 #000;
+        margin-bottom: 40px;
+      }
+
+      /* Section styling - pure MS Paint crayon vibes */
+      section {
+        max-width: 1100px;
+        margin: 40px auto;
+        padding: 40px;
+        background: #fff;
+        border: 12px solid #000;
+        box-shadow: 18px 18px 0 #fff;
+        position: relative;
+      }
+
+      section::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: -20px;
+        right: -20px;
+        bottom: -20px;
+        border: 8px dashed #f0f;
+        z-index: -1;
+        opacity: 0.3;
+        pointer-events: none;
+      }
+
+      h2 {
+        font-size: 52px;
+        color: #00f;
+        text-shadow: -5px -5px 0 #fff, 5px -5px 0 #fff, -5px 5px 0 #fff,
+          5px 5px 0 #fff;
+        text-align: center;
+        margin-bottom: 30px;
+        transform: rotate(-1deg);
+      }
+
+      .crayon-text {
+        font-size: 28px;
+        line-height: 1.6;
+      }
+
+      /* Tokenomics boxes */
+      .token-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+      }
+
+      .token-box {
+        background: #fff;
+        border: 10px solid #000;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 10px 10px 0 #f0f;
+        transform: rotate(3deg);
+      }
+
+      .token-box:nth-child(2) {
+        transform: rotate(-3deg);
+      }
+      .token-box:nth-child(3) {
+        transform: rotate(2deg);
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-block;
+        font-size: 32px;
+        padding: 18px 50px;
+        background: #0f0;
+        color: #000;
+        border: 12px solid #000;
+        box-shadow: 12px 12px 0 #00f;
+        text-decoration: none;
+        margin: 15px;
+        transform: rotate(-4deg);
+        transition: all 0.3s;
+      }
+
+      .btn:hover {
+        transform: rotate(4deg) scale(1.15);
+        background: #fff;
+        box-shadow: 18px 18px 0 #f0f;
+      }
+
+      /* Fake scribbles in background */
+      .scribble {
+        position: absolute;
+        font-size: 120px;
+        opacity: 0.08;
+        color: #f0f;
+        pointer-events: none;
+        z-index: -1;
+        transform: rotate(15deg);
+      }
+
+      footer {
+        background: #00f;
+        color: #fff;
+        text-align: center;
+        padding: 40px;
+        border-top: 15px solid #f0f;
+        font-size: 22px;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- MS Paint Toolbar Header -->
+    <header>
+      <div
+        class="logo"
+        style="
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          flex-direction: row;
+        "
+      >
+        <img src="/logo.png" alt="Logo" style="width: 100px; height: 100px" />
+        Scribble Boob
+      </div>
+      <nav>
+        <a href="#about">ABOUT</a>
+        <a href="#tokenomics">TOKENOMICS</a>
+        <a href="#roadmap">ROADMAP</a>
+        <a href="#buy">BUY NOW</a>
+        <a href="#community">COMMUNITY</a>
+      </nav>
+      <a
+        href="https://pump.fun/coin/DosHbRM2QC3Wqc8QVbqB7eudGrA12jMmsngNQwYtpump"
+        target="_blank"
+        style="
+          font-size: 28px;
+          border: 8px solid #000;
+          background: #fff;
+          padding: 8px 20px;
+          box-shadow: 6px 6px 0 #f0f;
+        "
+      >
+        $SCRIBOOB
+      </a>
+    </header>
+
+    <!-- Hero Section - YOUR exact MS Paint image goes here -->
+    <div class="hero canvas">
+      <img
+        src="/banner.png"
+        alt="Childlike MS Paint crayon drawing of Donald Trump on USA flag background"
+        style="max-height: 520px"
+      />
+
+      <h1>Scribble Boob</h1>
+      <p style="font-size: 36px">
+        The universal sign of fun. The new power of the boob casted spells over
+        mankind now
+      </p>
+
+      <div style="margin-top: 30px">
+        <a
+          href="https://pump.fun/coin/DosHbRM2QC3Wqc8QVbqB7eudGrA12jMmsngNQwYtpump"
+          class="btn"
+          >BUY $SCRIBOOB NOW →</a
+        >
+        <a
+          href="https://dexscreener.com/solana/DosHbRM2QC3Wqc8QVbqB7eudGrA12jMmsngNQwYtpump"
+          target="_blank"
+          class="btn"
+          style="background: #f0f"
+          >CHART 📈</a
+        >
+      </div>
+
+      <!-- Fake crayon scribbles around hero -->
+      <div class="scribble" style="top: 40px; left: 60px">🖍️</div>
+      <div
+        class="scribble"
+        style="top: 80px; right: 80px; transform: rotate(-25deg)"
+      >
+        🇺🇸
+      </div>
+    </div>
+
+    <!-- About -->
+    <section id="about" class="canvas">
+      <h2>WHAT IS $SCRIBOOB???</h2>
+      <div
+        class="crayon-text"
+        style="
+          font-size: 28px;
+          text-align: center;
+          max-width: 900px;
+          margin: 0 auto;
+        "
+      >
+        Another hottest new version of $BOOB coin<br /><br />
+        No utility.<br />
+        No roadmap (well… kinda).<br />
+        Just pure crayon chaos and Trump hair energy.<br /><br />
+        <strong>100% on-chain. 100% hand-drawn. 0% serious.</strong><br />
+        Launched because someone said “what if Trump but MS Paint” and the
+        internet lost its mind.
+      </div>
+    </section>
+
+    <!-- Tokenomics -->
+    <section id="tokenomics" class="canvas">
+      <h2>TOKENOMICS (drawn in crayon)</h2>
+      <div class="token-grid">
+        <div class="token-box">
+          <h3 style="font-size: 38px; margin: 0">1 BILLION</h3>
+          <p style="font-size: 24px; margin: 10px 0 0">Total Supply</p>
+          <div
+            style="
+              background: #000;
+              color: #fff;
+              padding: 4px 15px;
+              display: inline-block;
+              margin-top: 15px;
+            "
+          >
+            NO TAXES
+          </div>
+        </div>
+        <div class="token-box">
+          <h3 style="font-size: 38px; margin: 0">100%</h3>
+          <p style="font-size: 24px; margin: 10px 0 0">Liquidity</p>
+          <p style="font-size: 20px">Burned instantly like bad crayon art</p>
+        </div>
+        <div class="token-box">
+          <h3 style="font-size: 38px; margin: 0">100%</h3>
+          <p style="font-size: 24px; margin: 10px 0 0">Community</p>
+          <p style="font-size: 20px">Fair launch. No team. Just vibes.</p>
+        </div>
+      </div>
+      <p
+        style="
+          text-align: center;
+          font-size: 22px;
+          margin-top: 40px;
+          color: #f0f;
+        "
+      >
+        Contract:
+        <span
+          style="
+            background: #000;
+            color: #fff;
+            padding: 5px 12px;
+            border: 6px solid #00f;
+          "
+          >0xDosHbRM2QC3Wqc8QVbqB7eudGrA12jMmsngNQwYtpump</span
+        >
+      </p>
+    </section>
+
+    <!-- Roadmap -->
+    <section id="roadmap" class="canvas">
+      <h2>ROADMAP (also drawn in crayon)</h2>
+      <div
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          gap: 30px;
+          justify-content: center;
+        "
+      >
+        <div
+          style="
+            background: #fff;
+            border: 10px solid #000;
+            padding: 20px;
+            width: 280px;
+            box-shadow: 10px 10px 0 #00f;
+            transform: rotate(-4deg);
+          "
+        >
+          <strong style="font-size: 32px">Phase 1</strong><br />
+          Toddler draws Trump<br />
+          Launch on Pump.fun<br />
+          Everyone buys
+        </div>
+        <div
+          style="
+            background: #0f0;
+            border: 10px solid #000;
+            padding: 20px;
+            width: 280px;
+            box-shadow: 10px 10px 0 #f0f;
+            transform: rotate(3deg);
+          "
+        >
+          <strong style="font-size: 32px">Phase 2</strong><br />
+          More crayon scribbles<br />
+          Meme contest<br />
+          Moon
+        </div>
+        <div
+          style="
+            background: #00f;
+            border: 10px solid #000;
+            padding: 20px;
+            width: 280px;
+            box-shadow: 10px 10px 0 #fff;
+            transform: rotate(-2deg);
+          "
+        >
+          <strong style="font-size: 32px">Phase 3</strong><br />
+          White House but in MS Paint<br />
+          Legendary status achieved
+        </div>
+      </div>
+    </section>
+
+    <!-- Buy Now -->
+    <section id="buy" class="canvas" style="text-align: center">
+      <h2>HOW TO BUY $SCRIBOOB</h2>
+      <p style="font-size: 28px">
+        1. Get SOL<br />
+        2. Go to Pump.fun<br />
+        3. Paste contract<br />
+        4. Click buy like you’re 5 years old with unlimited crayons
+      </p>
+
+      <a
+        href="https://pump.fun/coin/DosHbRM2QC3Wqc8QVbqB7eudGrA12jMmsngNQwYtpump"
+        onclick="alert('🚀 Imagine you just bought 10M $SCRIBOOB in MS Paint style! 🖍️')"
+        class="btn"
+        style="font-size: 42px; padding: 25px 70px"
+      >
+        BUY $SCRIBOOB 🛒
+      </a>
+
+      <p style="margin-top: 40px; font-size: 24px">
+        (this button does nothing but it looks cool)
+      </p>
+    </section>
+
+    <!-- Community -->
+    <section id="community" class="canvas">
+      <h2>JOIN THE CRAYON GANG</h2>
+      <div style="text-align: center; font-size: 28px">
+        <a
+          href="https://x.com/ScribbleBoob"
+          style="
+            margin: 15px;
+            display: inline-block;
+            padding: 15px 40px;
+            background: #f0f;
+            border: 10px solid #000;
+            color: #fff;
+          "
+          >𝕏 (Twitter)</a
+        >
+        <a
+          href="https://t.me/scribbleboob"
+          style="
+            margin: 15px;
+            display: inline-block;
+            padding: 15px 40px;
+            background: #00f;
+            border: 10px solid #000;
+            color: #fff;
+          "
+          >TELEGRAM</a
+        >
+
+        <p style="margin-top: 40px">
+          Post your own MS Scribble Boob edits. Best one gets 1M tokens.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <p>MADE ENTIRELY IN MICROSOFT PAINT • 2026 • NO REFUNDS • PURE CHAOS</p>
+      <p style="font-size: 18px; opacity: 0.8">
+        This website looks like it was drawn by the same kid who made the
+        banner. You're welcome.
+      </p>
+    </footer>
+
+    <script>
+      // Tiny fun easter egg
+      console.log(
+        "%c🖍️ Welcome to the most childish meme coin website ever made in HTML 🖍️",
+        "font-family:Comic Sans MS; font-size:18px; color:#f0f; background:#fff; padding:5px;"
+      );
+
+      // Random crayon scribble animation on scroll
+      window.addEventListener("scroll", () => {
+        if (Math.random() > 0.95) {
+          const scribble = document.createElement("div");
+          scribble.textContent = "🖍️";
+          scribble.style.position = "fixed";
+          scribble.style.fontSize = "60px";
+          scribble.style.left = Math.random() * 100 + "vw";
+          scribble.style.top = Math.random() * 100 + "vh";
+          scribble.style.opacity = "0.4";
+          scribble.style.transform = `rotate(${Math.random() * 360}deg)`;
+          scribble.style.pointerEvents = "none";
+          scribble.style.zIndex = "9999";
+          document.body.appendChild(scribble);
+
+          setTimeout(() => scribble.remove(), 1800);
+        }
+      });
+    </script>
+  </body>
+</html>
